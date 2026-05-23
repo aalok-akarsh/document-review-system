@@ -1,0 +1,65 @@
+{
+  "kind": "collectionType",
+  "collectionName": "review_documents",
+  "info": {
+    "singularName": "review-document",
+    "pluralName": "review-documents",
+    "displayName": "Review-Document"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "content": {
+      "type": "blocks"
+    },
+    "submittedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "reviewedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "reviewComments": {
+      "type": "text"
+    },
+    "rejectionReason": {
+      "type": "enumeration",
+      "enum": [
+        "incomplete",
+        "inaccurate",
+        "policy-violation",
+        "other"
+      ]
+    },
+    "submittedAt": {
+      "type": "datetime"
+    },
+    "reviewedAt": {
+      "type": "datetime"
+    },
+    "approvedAt": {
+      "type": "datetime"
+    },
+    "rejectedAt": {
+      "type": "datetime"
+    },
+    "documentStatus": {
+      "type": "enumeration",
+      "enum": [
+        "draft",
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    }
+  }
+}
